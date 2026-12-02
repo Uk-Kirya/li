@@ -1,0 +1,60 @@
+{#
+  ============================================================
+  ТАРИФЫ. Цена: <span class="price__num">число</span> + <span class="price__cur">₽/мес</span>
+  Число и валюта никогда не переносятся по отдельности.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section section--flush-top" id="packages">
+  <div class="container">
+
+    {% call ui.section_head("Тарифы", "Сколько стоит<br>суперсила") %}
+      Начни с бесплатного пробного урока — офлайн или онлайн. Дальше решишь сам.
+    {% endcall %}
+
+    <div class="prices">
+
+      <article class="price price--free" data-reveal>
+        <span class="price__name">Пробный урок</span>
+        <div class="price__val"><span class="price__num">0</span><span class="price__cur">₽</span></div>
+        <span class="price__per">60 минут</span>
+        <ul class="price__list">
+          <li>Знакомство с преподавателем</li>
+          <li>Определяем уровень</li>
+          <li>Первая практическая задача</li>
+          <li>Ответы на вопросы родителей</li>
+        </ul>
+        {{ ui.button("Записаться", modal="trial") }}
+      </article>
+
+      <article class="price price--hot" data-reveal style="--d:.1s">
+        <span class="price__badge">Выгоднее</span>
+        <span class="price__name">Групповые занятия</span>
+        <div class="price__val"><span class="price__num">5 000</span><span class="price__cur">₽<small>/мес</small></span></div>
+        <span class="price__per">≈ 625 ₽ за занятие</span>
+        <ul class="price__list">
+          <li>До 3 учеников в группе</li>
+          <li>8 занятий по 60 минут</li>
+          <li>Программа по возрасту</li>
+          <li>Проекты и кибербезопасность</li>
+        </ul>
+        {{ ui.button("Записаться", modal="group", variant="lime") }}
+      </article>
+
+      <article class="price" data-reveal style="--d:.2s">
+        <span class="price__name">Индивидуально</span>
+        <div class="price__val"><span class="price__num">10 000</span><span class="price__cur">₽<small>/мес</small></span></div>
+        <span class="price__per">≈ 1 250 ₽ за занятие</span>
+        <ul class="price__list">
+          <li>Один ученик — всё внимание ему</li>
+          <li>8 занятий по 60 минут</li>
+          <li>Персональная программа</li>
+          <li>Свой темп и проекты по интересам</li>
+        </ul>
+        {{ ui.button("Записаться", modal="individual") }}
+      </article>
+
+    </div>
+  </div>
+</section>

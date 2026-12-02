@@ -1,0 +1,65 @@
+{#
+  ============================================================
+  РЕЗУЛЬТАТ — три «окна»: игра, сайт, программа (анимации на CSS).
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section section--flush-top">
+  <div class="container">
+
+    {% call ui.section_head("Результат", "Через 6 месяцев<br>на руках") %}
+      Не сертификат «за участие», а три работающие вещи, которые можно показать друзьям, родителям и работодателю.
+    {% endcall %}
+
+    <div class="results">
+
+      <article class="result" data-reveal>
+        <div class="result__win">
+          <div class="result__bar"><i></i><i></i><i></i><span>my_game.sb3</span></div>
+          <div class="game">
+            <span class="game__hud">SCORE 0420 · LVL 3</span>
+            <i class="game__coin"></i><i class="game__spike"></i><i class="game__hero"></i><i class="game__ground"></i>
+          </div>
+        </div>
+        <div class="result__body">
+          <h3 class="h3">Своя игра</h3>
+          <p class="muted">Механики, уровни, герои и правила — придуманные и запрограммированные самим учеником.</p>
+        </div>
+      </article>
+
+      <article class="result" data-reveal style="--d:.1s">
+        <div class="result__win">
+          <div class="result__bar"><i></i><i></i><i></i><span>my-site.ru</span></div>
+          <div class="site">
+            <div class="site__nav"><b></b><i></i><i></i><i></i></div>
+            <div class="site__hero"><i></i><i></i></div>
+            <div class="site__cards"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="result__body">
+          <h3 class="h3">Свой сайт</h3>
+          <p class="muted">Страница о хобби, проекте или идее — которая открывается по ссылке на любом телефоне.</p>
+        </div>
+      </article>
+
+      <article class="result" data-reveal style="--d:.2s">
+        <div class="result__win">
+          <div class="result__bar"><i></i><i></i><i></i><span>terminal</span></div>
+          <div class="term">
+            <span class="p">$</span> python my_app.py<br>
+            <span class="s">→</span> Считаю домашку...<br>
+            <span class="ok">✓</span> Готово за 0.02 сек<br>
+            <span class="p">$</span> git push<br>
+            <span class="ok">✓</span> проект в портфолио
+          </div>
+        </div>
+        <div class="result__body">
+          <h3 class="h3">Своя программа</h3>
+          <p class="muted">Код, который решает реальную задачу — от калькулятора до бота с искусственным интеллектом.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>

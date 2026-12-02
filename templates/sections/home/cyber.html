@@ -1,0 +1,50 @@
+{#
+  ============================================================
+  КИБЕРБЕЗОПАСНОСТЬ — 6 тем + тренажёр «Проверь свой пароль».
+  Пароль проверяется только в браузере и никуда не отправляется.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+{% set topics = ["Надёжные пароли", "Защита аккаунтов", "Распознавание фишинга", "Личные данные", "Подозрительные ссылки", "Безопасный ИИ"] %}
+
+<section class="section dark" id="cyber">
+  <div class="container">
+
+    {% call ui.section_head("Кибербезопасность", 'Не попадайся.<br><span class="text-lime">Защищайся.</span>') %}
+      Восьмой урок каждого модуля — про безопасность. Дети учатся не попадаться мошенникам, взрослые — писать защищённый код.
+    {% endcall %}
+
+    <div class="cyber">
+
+      <ol class="cyber__list" data-reveal>
+        {% for t in topics %}
+        <li><span>{{ "%02d"|format(loop.index) }}</span>{{ t }}</li>
+        {% endfor %}
+      </ol>
+
+      <div class="pwd" data-pwd data-reveal style="--d:.1s">
+        <span class="mono text-lime">Мини-тренажёр</span>
+        <h3 class="h3">Проверь свой пароль</h3>
+
+        <div class="pwd__field">
+          <label class="sr-only" for="pwd-input">Пароль для проверки</label>
+          <input id="pwd-input" type="password" autocomplete="off" spellcheck="false" placeholder="Введи пароль">
+          <button class="pwd__eye" type="button" aria-label="Показать пароль">{{ ui.icon("eye") }}</button>
+        </div>
+
+        <div class="pwd__meter"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pwd__verdict" aria-live="polite"></div>
+
+        <ul class="pwd__tips">
+          <li data-rule="len">12 символов и длиннее</li>
+          <li data-rule="case">Большие и маленькие буквы</li>
+          <li data-rule="num">Цифры</li>
+          <li data-rule="sym">Спецсимволы: ! ? # _ …</li>
+        </ul>
+        <p class="pwd__note">Проверка идёт прямо в браузере. Пароль никуда не отправляется.</p>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+{#
+  ============================================================
+  Форма заявки на пробный урок.
+      {% import "macros/forms.html" as forms %}
+      {{ forms.lead_form("contacts") }}               — короткая форма
+      {{ forms.lead_form("modal", with_plan=true) }}  — с выбором тарифа
+
+  id_prefix — уникальная приставка для id полей (на странице может быть 2 формы).
+
+  Отправляет POST /api/lead (JSON):
+      name, phone, format (offline|online), age, plan, agree, page
+  Обработчик — в main.py.
+  ============================================================
+#}
+
+{% macro lead_form(id_prefix, with_plan=false) -%}
+<form class="form" action="/api/lead" method="post" data-lead novalidate{% if demo %} data-demo{% endif %}>
+
+  <div class="field">
+    <input id="{{ id_prefix }}-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+    <label for="{{ id_prefix }}-name">Как вас зовут</label>
+  </div>
+
+  <div class="field">
+    <input id="{{ id_prefix }}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required>
+    <label for="{{ id_prefix }}-phone">Телефон</label>
+  </div>
+
+  {# Формат обучения: офлайн / онлайн #}
+  <fieldset class="switch">
+    <legend class="switch__legend">Формат обучения</legend>
+    <label class="switch__opt">
+      <input type="radio" name="format" value="offline" checked>
+      <span>Офлайн в Лоо</span>
+    </label>
+    <label class="switch__opt">
+      <input type="radio" name="format" value="online">
+      <span>Онлайн</span>
+    </label>
+  </fieldset>
+  <p class="form__hint" data-online-hint hidden>Онлайн — на нашей платформе LosPlatform. Робототехника доступна только офлайн.</p>
+
+  <div class="field">
+    <select id="{{ id_prefix }}-age" name="age">
+      <option value="7-12">Ребёнок 7–12 лет</option>
+      <option value="13-16">Подросток 13–16 лет</option>
+      <option value="17+">Взрослый 17+</option>
+      <option value="unknown">Пока не знаю — подскажите</option>
+    </select>
+    <label for="{{ id_prefix }}-age">Кто будет учиться</label>
+  </div>
+
+  {% if with_plan %}
+  <div class="field">
+    <select id="{{ id_prefix }}-plan" name="plan">
+      <option value="trial">Пробный урок — бесплатно</option>
+      <option value="group">Групповые занятия — 5 000 ₽/мес</option>
+      <option value="individual">Индивидуальные — 10 000 ₽/мес</option>
+    </select>
+    <label for="{{ id_prefix }}-plan">Тариф</label>
+  </div>
+  {% else %}
+  <input type="hidden" name="plan" value="trial">
+  {% endif %}
+
+  <label class="check">
+    <input type="checkbox" name="agree" value="1" checked>
+    <span>Согласен на обработку персональных данных согласно <a href="/policy" target="_blank">политике конфиденциальности</a></span>
+  </label>
+
+  <div class="form__err" role="alert"></div>
+
+  <button class="btn btn--lime btn--block" type="submit" data-magnetic>
+    Записаться
+    <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </button>
+
+  <div class="form__ok">
+    <b>Заявка у нас!</b>
+    Перезвоним в рабочее время ({{ site.hours_short }}), подберём формат, группу и удобное время.
+  </div>
+</form>
+{%- endmacro %}

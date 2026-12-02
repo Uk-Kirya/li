@@ -1,0 +1,52 @@
+{#
+  ============================================================
+  ГАЛЕРЕЯ — /gallery
+  Элементы — data/gallery.json (переменная gallery).
+  Новое фото/видео = новая запись в JSON (или в БД — тогда передай список в шаблон).
+  ============================================================
+#}
+{% extends "layouts/base.html" %}
+{% import "macros/ui.html" as ui %}
+
+{% block title %}Галерея — Los—IT{% endblock %}
+{% block description %}Фото и видео с занятий школы программирования Los—IT в Сочи (Лоо).{% endblock %}
+{% block canonical %}/gallery{% endblock %}
+
+{% block content %}
+
+  {% set hero_eyebrow = "Галерея" %}
+  {% set hero_title = 'Жизнь<br><span class="accent">Los—IT</span>' %}
+  {% set hero_text = "Фото и видео с занятий, проектов и защит. Обновляем регулярно — заглядывайте." %}
+  {% include "sections/page_hero.html" %}
+
+  <section class="section section--flush-top">
+    <div class="container">
+
+      <div class="filters" data-filter="#masonry">
+        <button class="is-active" type="button" data-type="all">Всё</button>
+        <button type="button" data-type="photo">Фото</button>
+        <button type="button" data-type="video">Видео</button>
+      </div>
+
+      <div class="masonry" id="masonry">
+        {% for item in gallery %}
+          {{ ui.media(item, group="gallery") }}
+        {% else %}
+          <p class="muted">Скоро здесь появятся фото и видео.</p>
+        {% endfor %}
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section--tight section--flush-top">
+    <div class="container">
+      {% set cta_eyebrow = "Пробный урок" %}
+      {% set cta_title = 'Хочешь<br>в <span>кадр?</span>' %}
+      {% set cta_text = "Первое занятие — бесплатно. Офлайн в Лоо или онлайн на нашей платформе." %}
+      {% set cta_id = "gallery" %}
+      {% include "sections/cta.html" %}
+    </div>
+  </section>
+
+{% endblock %}

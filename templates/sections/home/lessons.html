@@ -1,0 +1,50 @@
+{#
+  ============================================================
+  КАК ПРОХОДЯТ ЗАНЯТИЯ — 4 карточки с цифрами.
+  Структура цифры: <span class="stat__num"> — крупно, <span class="stat__unit"> — мелко.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section" id="format">
+  <div class="container">
+
+    {% call ui.section_head("Формат", "Как проходят<br>занятия") %}
+      Маленькие группы, короткие насыщенные занятия и стабильный ритм — так знания не выветриваются.
+    {% endcall %}
+
+    <div class="numbers">
+
+      <div class="num-card num-card--ink" data-reveal>
+        <b class="stat__val"><span class="stat__unit">до</span><span class="stat__num" data-count="3">3</span></b>
+        <div>
+          <div class="num-card__dots" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+          <p>человек в группе — внимание каждому</p>
+        </div>
+      </div>
+
+      <div class="num-card" data-reveal style="--d:.08s">
+        <b class="stat__val"><span class="stat__num" data-count="60">60</span><span class="stat__unit">мин</span></b>
+        <p>одно занятие — без длинных лекций</p>
+      </div>
+
+      <div class="num-card num-card--green" data-reveal style="--d:.16s">
+        <b class="stat__val"><span class="stat__num">2</span><span class="stat__unit">раза</span></b>
+        <p>в неделю — ритм, который не даёт забыть пройденное</p>
+      </div>
+
+      <div class="num-card" data-reveal style="--d:.24s">
+        <b class="stat__val"><span class="stat__num" data-count="8">8</span><span class="stat__unit">занятий</span></b>
+        <p>в месяц, 48 — за полный курс</p>
+      </div>
+
+    </div>
+
+    <div class="place" data-reveal>
+      <b>📍 {{ site.address }}</b>
+      <span class="muted">{{ site.hours }}</span>
+      <a class="btn btn--ghost btn--sm place__btn" href="{{ site.map_link }}" target="_blank" rel="noopener">Маршрут</a>
+    </div>
+
+  </div>
+</section>

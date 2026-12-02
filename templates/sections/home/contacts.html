@@ -1,0 +1,42 @@
+{#
+  ============================================================
+  КОНТАКТЫ — карточка с контактами + карта. Блок записи над ним — sections/cta.html.
+  ============================================================
+#}
+<section class="section section--flush" id="contacts">
+  <div class="container">
+
+    {% set cta_title = 'Первый урок —<br><span>0 ₽</span>' %}
+    {% set cta_text = "Оставьте контакты — перезвоним, подберём формат, группу по возрасту и удобное время." %}
+    {% include "sections/cta.html" %}
+
+    <div class="contacts">
+
+      <div class="contacts__card" data-reveal>
+        <div class="contacts__row">
+          <span class="mono muted">Телефон</span>
+          <a class="contacts__big link-u" href="{{ site.phone_href }}">{{ site.phone }}</a>
+        </div>
+        <div class="contacts__row">
+          <span class="mono muted">Почта</span>
+          <a class="contacts__mail link-u" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </div>
+        <div class="contacts__row">
+          <span class="mono muted">Офлайн</span>
+          <span>{{ site.address }}<br>{{ site.hours }}</span>
+        </div>
+        <div class="contacts__row">
+          <span class="mono muted">Онлайн</span>
+          <span>На платформе {{ site.platform_name }} — из любого города</span>
+        </div>
+        {% include "partials/socials.html" %}
+      </div>
+
+      <div class="map" data-reveal style="--d:.1s">
+        <span class="map__pin">📍 {{ site.address_short }}</span>
+        <iframe src="{{ site.map_widget }}" title="Los—IT на карте" loading="lazy" allowfullscreen></iframe>
+      </div>
+
+    </div>
+  </div>
+</section>

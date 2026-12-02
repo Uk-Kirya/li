@@ -1,0 +1,69 @@
+{#
+  ============================================================
+  ПОДВАЛ
+  ============================================================
+#}
+<footer class="footer">
+  <div class="container">
+
+    <p class="footer__big" data-split>
+      <span class="footer__line">Код —</span>
+      <span class="footer__line footer__line--lime">суперсила</span>
+    </p>
+
+    <div class="footer__grid">
+
+      <div>
+        <a class="footer__logo" href="/">
+          <img src="/static/img/logo.svg" alt="Los—IT" width="156" height="56" loading="lazy">
+        </a>
+        <p class="footer__about">
+          Практические занятия по программированию, играм, сайтам, ИИ и кибербезопасности
+          для детей и взрослых. Офлайн в Лоо и онлайн на {{ site.platform_name }}.
+        </p>
+      </div>
+
+      <div>
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="/#about">О школе</a></li>
+          <li><a href="/#online">Онлайн-обучение</a></li>
+          <li><a href="/programm">Программа</a></li>
+          <li><a href="/gallery">Галерея</a></li>
+          <li><a href="/#packages">Тарифы</a></li>
+          <li><a href="/#faq">Вопросы</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Документы</h4>
+        <ul>
+          <li><a href="/policy">Политика конфиденциальности</a></li>
+          <li><a href="/cookies">Политика cookie</a></li>
+          <li><a href="/about">Информация о самозанятом</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Связь</h4>
+        <ul>
+          <li><a href="{{ site.phone_href }}">{{ site.phone }}</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li>
+            <a href="{{ site.telegram }}" target="_blank" rel="noopener">Telegram</a> ·
+            <a href="{{ site.max }}" target="_blank" rel="noopener">MAX</a> ·
+            <a href="{{ site.vk }}" target="_blank" rel="noopener">VK</a>
+          </li>
+          <li class="muted">{{ site.address }}</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Los—IT · {{ site.owner }}, ИНН {{ site.inn }}</span>
+      <span>{{ site.hours }}</span>
+    </div>
+
+  </div>
+</footer>

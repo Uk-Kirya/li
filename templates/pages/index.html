@@ -1,0 +1,34 @@
+{#
+  ============================================================
+  ГЛАВНАЯ СТРАНИЦА — /
+  Страница собрана из секций (templates/sections/home/*.html).
+  Порядок секций = порядок строк include. Секцию можно убрать,
+  переставить или вставить на другую страницу.
+  ============================================================
+#}
+{% extends "layouts/base.html" %}
+
+{% block title %}Los—IT — школа программирования в Сочи (Лоо) и онлайн{% endblock %}
+{% block description %}Игры, сайты, роботы, ИИ и кибербезопасность для детей с 7 лет и взрослых. Офлайн в Лоо и онлайн на LosPlatform. До 3 человек в группе, первый урок бесплатно.{% endblock %}
+
+{% block content %}
+  {% include "sections/home/hero.html" %}
+  {% include "sections/home/marquee.html" %}
+  {% include "sections/home/about.html" %}
+  {% include "sections/home/directions.html" %}
+  {% include "sections/home/tracks.html" %}
+  {% include "sections/home/results.html" %}
+  {% include "sections/home/formats.html" %}
+  {% include "sections/home/platform.html" %}
+  {% include "sections/home/cyber.html" %}
+  {% include "sections/home/lessons.html" %}
+  {% include "sections/home/gallery.html" %}
+  {% include "sections/home/reviews.html" %}
+  {% include "sections/home/pricing.html" %}
+  {% include "sections/home/faq.html" %}
+  {% include "sections/home/contacts.html" %}
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/hero3d.js" defer></script>
+{% endblock %}

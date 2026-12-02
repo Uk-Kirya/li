@@ -1,0 +1,910 @@
+{
+  "months": 6,
+  "lessons_total": 48,
+  "lesson_minutes": 60,
+  "tracks": [
+    {
+      "id": "kids",
+      "age": "7–12",
+      "age_short": "7+",
+      "audience": "Дети 7–12 лет",
+      "title": "Юный разработчик",
+      "stack": [
+        "Компьютер",
+        "Scratch",
+        "Python",
+        "AI",
+        "Кибербезопасность"
+      ],
+      "pitch": "От первой мышки до собственной игры и проекта с ИИ. Ребёнок не «сидит в компьютере» — он им управляет.",
+      "result": "Своя игра на Scratch, мини-проекты на Python и итоговый проект с защитой",
+      "modules": [
+        {
+          "num": "01",
+          "title": "Знакомство с компьютером",
+          "subtitle": "Базовые навыки и безопасность",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Знакомство с компьютером и ноутбуком",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Клавиатура: буквы, цифры, символы",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Печать текста: скорость и точность",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Мышь, тачпад и горячие клавиши",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Файлы и папки",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Программы, окна и рабочий стол",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Интернет и браузер",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: личные данные и пароли",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "02",
+          "title": "Scratch",
+          "subtitle": "Программирование через игру",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Знакомство со Scratch",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Персонажи и сцена",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Движение и управление персонажем",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "События и взаимодействия",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Условия и логика",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Циклы",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Переменные и очки",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность + мини-игра",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "03",
+          "title": "Scratch: создание игр",
+          "subtitle": "Собственные игровые проекты",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Планирование собственной игры",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Игровая механика",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Уровни и сложность",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Таймеры и игровые события",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Звуки и анимация",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Меню и интерфейс игры",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Сборка собственной игры",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: игры, аккаунты и мошенничество",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "04",
+          "title": "Python с нуля",
+          "subtitle": "Основы настоящего программирования",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Знакомство с Python",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Переменные и типы данных",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Ввод и вывод данных",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Условия if / else",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Циклы",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Списки",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Функции",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность + мини-проект на Python",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "05",
+          "title": "Python + AI",
+          "subtitle": "Код, нейросети и цифровая грамотность",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Python: работа с данными",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Python: создание простых программ",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Что такое искусственный интеллект",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Как правильно общаться с AI",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "AI для учёбы и поиска информации",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Создание изображений с AI",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Создание текста и идей с AI",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: AI, персональные данные и фейки",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "06",
+          "title": "Итоговый проект",
+          "subtitle": "От идеи до презентации",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Выбор и идея проекта",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Планирование проекта",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Создание проекта",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Создание проекта",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Добавление AI / Python / Scratch",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Тестирование и исправление ошибок",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Подготовка презентации проекта",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Защита итогового проекта",
+              "minutes": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teens",
+      "age": "13–16",
+      "age_short": "13+",
+      "audience": "Подростки 13–16 лет",
+      "title": "Веб-разработчик",
+      "stack": [
+        "Python",
+        "HTML",
+        "CSS",
+        "Figma",
+        "PostgreSQL",
+        "Backend",
+        "Full-Stack"
+      ],
+      "pitch": "От первой строчки на Python до сайта с базой данных и авторизацией. Портфолио, а не тетрадка.",
+      "result": "Свой Full-Stack сайт: дизайн в Figma, вёрстка, база данных, вход по логину",
+      "modules": [
+        {
+          "num": "01",
+          "title": "Python",
+          "subtitle": "Программирование с нуля",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Python и среда разработки",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Переменные и типы данных",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Условия и логические операторы",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Циклы",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Строки и работа с текстом",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Списки, кортежи и словари",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Функции и модули",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: пароли, данные, фишинг",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "02",
+          "title": "HTML",
+          "subtitle": "Создание структуры сайтов",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Как устроен веб",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "HTML: структура страницы",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Текст, заголовки, списки и ссылки",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Изображения и мультимедиа",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Таблицы и формы",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Семантический HTML",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Структура полноценной страницы",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: сайты, фишинг и социальная инженерия",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "03",
+          "title": "CSS + Figma",
+          "subtitle": "Дизайн и адаптивная вёрстка",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "CSS: подключение и селекторы",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Цвета, шрифты и текст",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Box Model",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Flexbox",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Flexbox: сложные макеты",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Grid",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Адаптивная вёрстка",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: браузер, cookies, HTTPS",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "04",
+          "title": "Figma + полноценный сайт",
+          "subtitle": "UX/UI → готовый интерфейс",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Знакомство с Figma",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Макет сайта в Figma",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "UX/UI: структура и пользовательский сценарий",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Компоненты и UI-система",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Вёрстка макета",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Адаптация сайта под мобильные устройства",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Сборка сайта под ключ",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность сайта: XSS, формы, данные пользователя",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "05",
+          "title": "PostgreSQL + Backend",
+          "subtitle": "Данные, API и серверная часть",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Что такое базы данных и SQL",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "PostgreSQL: таблицы и типы данных",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "SELECT, WHERE, ORDER BY",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "INSERT, UPDATE, DELETE",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Связи таблиц и JOIN",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Python + PostgreSQL",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "FastAPI: основы API и Backend",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: SQL Injection и защита данных",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "06",
+          "title": "Full-Stack проект",
+          "subtitle": "Сайт с базой данных и авторизацией",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Архитектура Full-Stack проекта",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Backend проекта на FastAPI",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Подключение PostgreSQL",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Frontend + Backend",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Авторизация и регистрация",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Тестирование и исправление ошибок",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Финальная сборка Full-Stack проекта",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Защита проекта",
+              "minutes": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adults",
+      "age": "17+",
+      "age_short": "17+",
+      "audience": "Взрослые от 17 лет",
+      "title": "Full-Stack профи",
+      "stack": [
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "CI/CD",
+        "Deploy",
+        "Git"
+      ],
+      "pitch": "Профессиональный стек: архитектура, API, контейнеры, автодеплой и продакшен на реальном сервере.",
+      "result": "Full-Stack проект в продакшене: FastAPI + PostgreSQL + Docker + CI/CD на своём VPS",
+      "modules": [
+        {
+          "num": "01",
+          "title": "Python + профессиональная разработка",
+          "subtitle": "Код, архитектура и Git",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Python: структура проекта и окружение",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Python: функции и модули",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Python: ООП",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Python: классы и наследование",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Работа с файлами и JSON",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Обработка ошибок и исключения",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Git и GitHub",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: Git, пароли, токены и секреты",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "02",
+          "title": "HTML + CSS + Figma",
+          "subtitle": "Современный веб-интерфейс",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Архитектура современного веб-сайта",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Семантический HTML",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "CSS: продвинутая стилизация",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Flexbox + Grid",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Адаптивная вёрстка",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Figma: UX/UI",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Figma → HTML/CSS",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность веб-интерфейсов",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "03",
+          "title": "PostgreSQL + Backend",
+          "subtitle": "Базы данных и серверная разработка",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Архитектура базы данных",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "PostgreSQL: проектирование таблиц",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "SQL: сложные запросы",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "JOIN и связи",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Индексы и оптимизация запросов",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Python + PostgreSQL",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "ORM и работа с базой",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность: SQL Injection и защита БД",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "04",
+          "title": "FastAPI",
+          "subtitle": "Создание полноценного API",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "FastAPI: структура проекта",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Роуты и HTTP",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Pydantic и валидация данных",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "CRUD API",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "PostgreSQL + FastAPI",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Авторизация и регистрация",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "JWT / Cookies / права доступа",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность API",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "05",
+          "title": "Docker + CI/CD",
+          "subtitle": "Контейнеризация и автоматизация",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Docker: контейнеры и образы",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Dockerfile",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Docker Compose",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "Docker + FastAPI + PostgreSQL",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Переменные окружения и secrets",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "GitHub Actions",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "CI/CD: автоматическая сборка и тестирование",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Кибербезопасность DevOps и Docker",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "num": "06",
+          "title": "Deploy + Production",
+          "subtitle": "Запуск проекта на реальном сервере",
+          "lessons": [
+            {
+              "n": 1,
+              "title": "VPS и Linux для разработчика",
+              "minutes": 60
+            },
+            {
+              "n": 2,
+              "title": "Deploy приложения на сервер",
+              "minutes": 60
+            },
+            {
+              "n": 3,
+              "title": "Nginx и reverse proxy",
+              "minutes": 60
+            },
+            {
+              "n": 4,
+              "title": "HTTPS и SSL-сертификат",
+              "minutes": 60
+            },
+            {
+              "n": 5,
+              "title": "Production-конфигурация приложения",
+              "minutes": 60
+            },
+            {
+              "n": 6,
+              "title": "Логи, мониторинг и резервные копии",
+              "minutes": 60
+            },
+            {
+              "n": 7,
+              "title": "Финальный Deploy Full-Stack проекта",
+              "minutes": 60
+            },
+            {
+              "n": 8,
+              "title": "Защита проекта и разбор Production-системы",
+              "minutes": 60
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

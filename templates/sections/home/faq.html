@@ -1,0 +1,60 @@
+{#
+  ============================================================
+  FAQ. Новый вопрос — скопируй блок <details> целиком.
+  Первый вопрос открыт по умолчанию (атрибут open).
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section section--flush-top" id="faq">
+  <div class="container">
+
+    {% call ui.section_head("FAQ", "Частые вопросы") %}
+      Не нашли ответ? Напишите в <a class="link-u" href="{{ site.telegram }}" target="_blank" rel="noopener">Telegram</a> — ответим.
+    {% endcall %}
+
+    <div class="faq">
+
+      <details class="faq__item" data-reveal open>
+        <summary>С какого возраста можно начинать?<span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__body">С 7 лет. Группы собираем по возрасту и уровню подготовки, поэтому первоклассник не окажется рядом со старшеклассником.</div>
+      </details>
+
+      <details class="faq__item" data-reveal>
+        <summary>Нужен ли опыт программирования?<span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__body">Нет. Начинаем с основ — даже с того, как уверенно пользоваться клавиатурой и мышью. Опытным ученикам подберём уровень на пробном уроке.</div>
+      </details>
+
+      <details class="faq__item" data-reveal>
+        <summary>Можно учиться онлайн?<span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__body">Да. Онлайн-занятия проходят на нашей платформе {{ site.platform_name }}: там уроки, общение с преподавателем, домашние задания и прогресс обучения. Онлайн доступны программирование, игры, сайты, ИИ и кибербезопасность. Робототехника — только офлайн.</div>
+      </details>
+
+      <details class="faq__item" data-reveal>
+        <summary>Сколько длится обучение?<span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__body">Базовая программа — 6 месяцев: 48 занятий по 60 минут, два раза в неделю. Каждый месяц — законченный модуль.</div>
+      </details>
+
+      <details class="faq__item" data-reveal>
+        <summary>Можно заниматься индивидуально?<span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__body">Да. Программа и темп подстраиваются под ученика, проекты — под его интересы. Стоимость — 10 000 ₽ в месяц за 8 занятий.</div>
+      </details>
+
+      <details class="faq__item" data-reveal>
+        <summary>Сколько стоит обучение?<span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__body">Групповые занятия — 5 000 ₽ в месяц, индивидуальные — 10 000 ₽ в месяц. В обоих случаях это 8 занятий по 60 минут. Пробный урок — бесплатно.</div>
+      </details>
+
+      <details class="faq__item" data-reveal>
+        <summary>Есть ли бесплатный пробный урок?<span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__body">Есть — и офлайн, и онлайн: знакомимся, определяем уровень, решаем первую практическую задачу и отвечаем на вопросы родителей.</div>
+      </details>
+
+      <details class="faq__item" data-reveal>
+        <summary>Где проходят офлайн-занятия?<span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__body">{{ site.address }}. {{ site.hours }}.</div>
+      </details>
+
+    </div>
+  </div>
+</section>

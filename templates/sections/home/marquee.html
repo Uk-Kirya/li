@@ -1,0 +1,20 @@
+{#
+  ============================================================
+  БЕГУЩИЕ СТРОКИ. Слова — в списках ниже.
+  Список выводится дважды, чтобы лента шла без разрыва.
+  ============================================================
+#}
+{% set line_1 = ["Python", "Scratch", "Игры", "Сайты", "Роботы", "Искусственный интеллект", "Кибербезопасность", "FastAPI", "Docker"] %}
+{% set line_2 = ["Без скучных лекций", "Офлайн и онлайн", "До 3 человек", "С 7 лет", "Первый урок 0 ₽"] %}
+
+<div class="marquees" aria-hidden="true">
+  {% for line, mod in [(line_1, ""), (line_2, "marquee--lime")] %}
+  <div class="marquee {{ mod }}">
+    <div class="marquee__track">
+      {% for _ in range(2) %}{% for word in line %}
+      <span class="marquee__item">{{ word }}<i>✦</i></span>
+      {% endfor %}{% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,30 @@
+{#
+  ============================================================
+  ШАБЛОН ТЕКСТОВОЙ СТРАНИЦЫ (юр. документы и т. п.)
+  Страница наследует его:
+      {% extends "layouts/doc.html" %}
+      {% block title %}...{% endblock %}
+      {% block doc_title %}Заголовок на странице{% endblock %}
+      {% block doc %} <h2>Раздел</h2><p>Текст</p> ... {% endblock %}
+  Оглавление слева строится автоматически из <h2>.
+  ============================================================
+#}
+{% extends "layouts/base.html" %}
+
+{% block content %}
+  <section class="page-hero page-hero--doc">
+    <div class="container">
+      <span class="eyebrow">Документы</span>
+      <h1 class="h2 page-hero__title" data-split>{% block doc_title %}{% endblock %}</h1>
+    </div>
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="container doc">
+      <nav class="doc__toc" data-toc aria-label="Содержание"><b>Содержание</b></nav>
+      <article class="doc__body">
+        {% block doc %}{% endblock %}
+      </article>
+    </div>
+  </section>
+{% endblock %}

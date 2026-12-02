@@ -1,0 +1,63 @@
+{#
+  ============================================================
+  БАЗОВЫЙ ШАБЛОН — общий каркас всех страниц.
+
+  Страница наследует его и заполняет блоки:
+      {% extends "layouts/base.html" %}
+      {% block title %}Заголовок вкладки{% endblock %}
+      {% block description %}Описание для поисковиков{% endblock %}
+      {% block content %} ...секции страницы... {% endblock %}
+
+  Необязательные блоки:
+      head_extra — свои стили/мета в <head>
+      scripts    — свои скрипты в конце <body>
+
+  Переменные контекста (передаются из main.py):
+      site     — контакты и настройки (data/site.json)
+      page     — id текущей страницы для подсветки меню: home | programm | gallery | ...
+      demo     — true в превью: формы не отправляются на сервер
+  ============================================================
+#}
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Los—IT — школа программирования{% endblock %}</title>
+  <meta name="description" content="{% block description %}Игры, сайты, роботы, ИИ и кибербезопасность. Офлайн в Лоо и онлайн.{% endblock %}">
+  <meta name="theme-color" content="#e5e5e0">
+  <link rel="canonical" href="{{ site.domain }}{% block canonical %}/{% endblock %}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Los—IT">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:locale" content="ru_RU">
+
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/main.css">
+  {% block head_extra %}{% endblock %}
+
+  {% if site.metrika_id %}
+  <!-- Яндекс.Метрика: вставь сюда код счётчика. Цель при отправке формы — "lead" -->
+  <script>window.YM_ID = {{ site.metrika_id }};</script>
+  {% endif %}
+</head>
+<body>
+
+  {% include "partials/header.html" %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/overlays.html" %}
+
+  <script src="/static/js/vendor/lenis.min.js" defer></script>
+  <script src="/static/js/main.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

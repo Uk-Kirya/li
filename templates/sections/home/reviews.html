@@ -1,0 +1,34 @@
+{#
+  ============================================================
+  ВИДЕО-ОТЗЫВЫ — из data/reviews.json. Новый отзыв = новая запись в JSON.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section section--flush-top" id="reviews">
+  <div class="container">
+
+    {% call ui.section_head("Отзывы", "Говорят<br>ученики") %}
+      Без сценария и монтажа — просто включи и послушай.
+    {% endcall %}
+
+    <div class="reviews">
+      {% for r in reviews %}
+      <div class="review" data-reveal style="--d:{{ loop.index0 * 0.1 }}s">
+        <video src="{{ r.video }}" poster="{{ r.poster }}" preload="none" playsinline></video>
+        <button class="media__play" type="button" aria-label="Смотреть отзыв: {{ r.name }}" data-cursor="Play">{{ ui.icon("play") }}</button>
+        <div class="review__meta">
+          <div class="review__name"><b>{{ r.name }}</b><span>{{ r.age }} · ученик Los—IT</span></div>
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="review__cta" data-reveal style="--d:.2s">
+        <span class="mono">Твоя очередь</span>
+        <p>Хочешь так же? Первое занятие — бесплатно</p>
+        {{ ui.button("Записаться", modal="trial") }}
+      </div>
+    </div>
+
+  </div>
+</section>

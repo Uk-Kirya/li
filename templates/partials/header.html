@@ -1,0 +1,57 @@
+{#
+  ============================================================
+  ШАПКА + МОБИЛЬНОЕ МЕНЮ
+  Пункты меню — в списке nav ниже. Чтобы добавить пункт, допиши строку.
+  url, начинающийся с "/#", ведёт к секции главной страницы.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+{% set nav = [
+  {"title": "О школе",     "url": "/#about",      "id": "about"},
+  {"title": "Направления", "url": "/#directions", "id": "directions"},
+  {"title": "Онлайн",      "url": "/#online",     "id": "online"},
+  {"title": "Программа",   "url": "/programm",    "id": "programm"},
+  {"title": "Галерея",     "url": "/gallery",     "id": "gallery"},
+  {"title": "Тарифы",      "url": "/#packages",   "id": "packages"},
+  {"title": "Контакты",    "url": "/#contacts",   "id": "contacts", "mobile_only": true},
+] %}
+
+<header class="header">
+  <div class="header__bar">
+
+    <a class="header__logo" href="/" aria-label="Los—IT — на главную">
+      <img src="/static/img/logo.svg" alt="Los—IT" width="156" height="56">
+    </a>
+
+    <nav class="nav" aria-label="Основное меню">
+      {% for item in nav if not item.mobile_only %}
+      <a href="{{ item.url }}"{% if page == item.id %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <a class="header__phone link-u" href="{{ site.phone_href }}">{{ site.phone }}</a>
+
+    {{ ui.button("Пробный урок 0 ₽", modal="trial", variant="lime", size="sm", with_arrow=false, extra_class="header__cta") }}
+
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mmenu">
+      <span></span><span></span>
+    </button>
+
+  </div>
+</header>
+
+
+<div class="mmenu" id="mmenu">
+  <nav class="mmenu__nav" aria-label="Мобильное меню">
+    {% for item in nav %}
+    <a href="{{ item.url }}"><small>{{ "%02d"|format(loop.index) }}</small>{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="mmenu__foot">
+    <a class="mmenu__tel" href="{{ site.phone_href }}">{{ site.phone }}</a>
+    {% include "partials/socials.html" %}
+    {{ ui.button("Записаться на пробный урок", modal="trial", variant="lime", extra_class="btn--block") }}
+  </div>
+</div>

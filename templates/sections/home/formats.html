@@ -1,0 +1,59 @@
+{#
+  ============================================================
+  ФОРМАТЫ ОБУЧЕНИЯ — офлайн в Лоо и онлайн на LosPlatform.
+  Кнопка с data-format="online|offline" открывает модалку
+  с уже выбранным форматом.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section" id="online">
+  <div class="container">
+
+    {% call ui.section_head("Офлайн и онлайн", "Учись там,<br>где удобно") %}
+      Та же программа и тот же подход — выбирай формат, который подходит. Записаться можно на бесплатный пробный урок в любом из них.
+    {% endcall %}
+
+    <div class="formats">
+
+      {# ---------- ОФЛАЙН ---------- #}
+      <article class="fmt fmt--offline" data-reveal>
+        <div class="fmt__head">
+          <span class="badge badge--offline">Офлайн</span>
+          <span class="mono">{{ site.address_short }}</span>
+        </div>
+        <h3 class="fmt__title">В классе<br>в Лоо</h3>
+        <ul class="fmt__list">
+          <li>Все 4 направления, включая робототехнику</li>
+          <li>До 3 человек в группе — преподаватель рядом</li>
+          <li>Защита итоговых проектов — вживую</li>
+          <li>{{ site.hours }}</li>
+        </ul>
+        <div class="fmt__foot">
+          {{ ui.button("Записаться офлайн", modal="trial", extra='data-format="offline"') }}
+          <a class="link-u" href="{{ site.map_link }}" target="_blank" rel="noopener">Маршрут →</a>
+        </div>
+      </article>
+
+      {# ---------- ОНЛАЙН ---------- #}
+      <article class="fmt fmt--online" data-reveal style="--d:.1s">
+        <div class="fmt__head">
+          <span class="badge badge--online">Онлайн</span>
+          <span class="mono">из любого города</span>
+        </div>
+        <h3 class="fmt__title">На платформе<br>Los<wbr>Platform</h3>
+        <ul class="fmt__list">
+          <li>Программирование, игры, сайты, ИИ и кибербезопасность</li>
+          <li>Уроки, общение с преподавателем и домашки — в одном месте</li>
+          <li>Прогресс обучения всегда перед глазами</li>
+          <li class="fmt__no">Робототехника — только офлайн: роботов нужно собирать руками</li>
+        </ul>
+        <div class="fmt__foot">
+          {{ ui.button("Записаться онлайн", modal="trial", variant="lime", extra='data-format="online"') }}
+          <a class="link-u" href="#platform">Как устроена платформа →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>

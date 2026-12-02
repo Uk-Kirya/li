@@ -1,0 +1,63 @@
+{#
+  ============================================================
+  НАПРАВЛЕНИЯ — горизонтальный скролл карточек (на мобильных — столбик).
+  У каждой карточки бейдж формата: офлайн + онлайн или только офлайн.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+{% set directions = [
+  {"title": "Программирование", "color": "lime",  "art": "code",
+   "text": "Алгоритмы, логика и Python. Пишем собственные программы, которые решают реальные задачи.",
+   "tags": ["Python", "Алгоритмы", "Логика"], "online": true},
+  {"title": "Создание игр",     "color": "coral", "art": "game",
+   "text": "От идеи до механик, персонажей и готовой игры, в которую можно позвать друзей.",
+   "tags": ["Scratch", "Механики", "Уровни"], "online": true},
+  {"title": "Создание сайтов",  "color": "lilac", "art": "web",
+   "text": "HTML, CSS, Python и деплой. Сайт, который открывается по ссылке у всех, а не только на твоём компьютере.",
+   "tags": ["HTML/CSS", "Figma", "FastAPI"], "online": true},
+  {"title": "Робототехника",    "color": "sky",   "art": "robot",
+   "text": "Собираем роботов и оживляем их кодом. Когда программа двигает железо — это чистая магия.",
+   "tags": ["Сборка", "Программирование"], "online": false},
+] %}
+
+<section class="hscroll dark" id="directions" data-hscroll>
+  <div class="hscroll__sticky">
+
+    <div class="container hscroll__head">
+      <div>
+        <span class="eyebrow eyebrow--gap">Направления</span>
+        <h2 class="h2" data-split>4 суперсилы</h2>
+      </div>
+      <div class="hscroll__aside">
+        <p class="muted">Выбирай одну — или забирай все. Каждая прокачивается на реальных проектах.</p>
+        <div class="hscroll__progress"><i></i></div>
+      </div>
+    </div>
+
+    <div class="hscroll__track">
+      {% for d in directions %}
+      <article class="dir dir--{{ d.color }}">
+        <div class="dir__top">
+          <span class="dir__num">{{ "%02d"|format(loop.index) }}</span>
+          <span class="dir__art">{{ ui.art(d.art) }}</span>
+        </div>
+        <span class="badge {{ 'badge--both' if d.online else 'badge--offline' }}">
+          {{ "Офлайн + онлайн" if d.online else "Только офлайн" }}
+        </span>
+        <h3 class="h3">{{ d.title }}</h3>
+        <p>{{ d.text }}</p>
+        <div class="chips">
+          {% for tag in d.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+
+      <article class="dir dir--end">
+        <h3 class="h3">+ ИИ и кибер&shy;безопасность в каждом треке</h3>
+        {{ ui.button("Пробный урок", modal="trial", variant="lime") }}
+      </article>
+    </div>
+
+  </div>
+</section>

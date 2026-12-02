@@ -1,0 +1,16 @@
+{#
+  ============================================================
+  ШАПКА ВНУТРЕННЕЙ СТРАНИЦЫ — переиспользуемая.
+      {% set hero_eyebrow = "Галерея" %}
+      {% set hero_title = 'Жизнь<br><span class="accent">Los—IT</span>' %}
+      {% set hero_text = "..." %}
+      {% include "sections/page_hero.html" %}
+  ============================================================
+#}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">{{ hero_eyebrow }}</span>
+    <h1 class="h1 page-hero__title" data-split>{{ hero_title|safe }}</h1>
+    {% if hero_text %}<p class="lead page-hero__text">{{ hero_text }}</p>{% endif %}
+  </div>
+</section>

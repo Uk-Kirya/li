@@ -1,0 +1,36 @@
+{#
+  ============================================================
+  ВСПЛЫВАЮЩИЕ ЭЛЕМЕНТЫ: модалка записи, лайтбокс галереи, плашка cookie.
+  Модалка открывается любой кнопкой с атрибутом data-modal-open
+  (data-plan="trial|group|individual" — предвыбранный тариф).
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+{% import "macros/forms.html" as forms with context %}
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+  <div class="modal__bg" data-modal-close></div>
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">{{ ui.icon("close") }}</button>
+    <h2 class="modal__title" id="modal-title">Пробный урок <span>бесплатно</span></h2>
+    <p class="modal__sub">
+      60 минут практики: знакомимся, определяем уровень и решаем первую задачу.
+      Офлайн в Лоо или онлайн — как удобнее.
+    </p>
+    {{ forms.lead_form("modal", with_plan=true) }}
+  </div>
+</div>
+
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox__stage"></div>
+  <button class="lightbox__btn lightbox__close" type="button" aria-label="Закрыть">{{ ui.icon("close") }}</button>
+  <button class="lightbox__btn lightbox__prev" type="button" aria-label="Назад">←</button>
+  <button class="lightbox__btn lightbox__next" type="button" aria-label="Вперёд">→</button>
+</div>
+
+
+<div class="cookie" id="cookie" role="region" aria-label="Cookie">
+  <span>Мы используем cookie, чтобы сайт работал лучше. Подробнее — в <a href="/cookies">политике cookie</a>.</span>
+  <button class="btn btn--lime btn--sm" type="button">Ок</button>
+</div>

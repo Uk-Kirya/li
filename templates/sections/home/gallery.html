@@ -1,0 +1,33 @@
+{#
+  ============================================================
+  ГАЛЕРЕЯ (превью на главной) — первые 4 элемента из data/gallery.json
+  + карточка «Вся галерея». Полный список — на странице /gallery.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section section--flush-top" id="gallery">
+  <div class="container">
+
+    {% call ui.section_head("Жизнь школы", "Как это<br>выглядит") %}
+      Настоящие занятия, настоящие проекты. Новые фото и видео выкладываем регулярно.
+    {% endcall %}
+
+    <div class="gal-strip" data-reveal>
+      {% for item in gallery[:3] %}
+        {{ ui.media(item, group="home") }}
+      {% endfor %}
+
+      <a class="media media--more" href="/gallery" data-cursor="Галерея">
+        <span class="mono text-lime">Обновляем регулярно</span>
+        <b>Вся галерея</b>
+        <span class="media__arrow">{{ ui.icon("arrow") }}</span>
+      </a>
+
+      {% if gallery|length > 3 %}
+        {{ ui.media(gallery[3], group="home") }}
+      {% endif %}
+    </div>
+
+  </div>
+</section>

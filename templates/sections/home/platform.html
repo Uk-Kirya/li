@@ -1,0 +1,86 @@
+{#
+  ============================================================
+  LOSPLATFORM — собственная платформа для онлайн-обучения.
+  Справа — макет интерфейса платформы, нарисованный на CSS.
+  Если задан site.platform_url — появится кнопка «Войти в платформу».
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+{% set features = [
+  {"n": "01", "title": "Уроки в одном месте",
+   "text": "Проходи уроки в своём темпе и возвращайся к материалам, когда нужно повторить."},
+  {"n": "02", "title": "Связь с преподавателем",
+   "text": "Задавай вопросы и получай ответы прямо на платформе — без потерянных сообщений в мессенджерах."},
+  {"n": "03", "title": "Домашние задания",
+   "text": "Сдавай домашку в пару кликов и получай разбор от преподавателя: что получилось и что улучшить."},
+  {"n": "04", "title": "Прогресс обучения",
+   "text": "Видно, что пройдено, что дальше и как растёт уровень."},
+] %}
+
+<section class="section dark platform" id="platform">
+  <div class="container">
+
+    <div class="platform__grid">
+
+      <div class="platform__intro">
+        <span class="eyebrow eyebrow--gap">Онлайн-обучение</span>
+        <h2 class="h2 platform__title" data-split>Los<wbr><span class="text-lime">Platform</span></h2>
+        <p class="lead platform__lead">
+          Своя удобная платформа школы. Онлайн-ученики учатся не в разрозненных чатах и ссылках,
+          а в одном личном кабинете, где всё под рукой.
+        </p>
+        <div class="platform__actions">
+          {{ ui.button("Попробовать онлайн", modal="trial", variant="lime", extra='data-format="online"') }}
+          {% if site.platform_url %}
+          {{ ui.button("Войти в платформу", href=site.platform_url, variant="ghost", with_arrow=false) }}
+          {% endif %}
+        </div>
+      </div>
+
+      {# Макет интерфейса платформы (декоративный) #}
+      <div class="app" data-reveal aria-hidden="true">
+        <div class="app__bar"><i></i><i></i><i></i><span>{{ site.platform_name|lower }}</span></div>
+        <div class="app__body">
+          <aside class="app__side">
+            <span class="app__logo">{{ ui.pixmark() }}</span>
+            <span class="app__nav is-on">Уроки</span>
+            <span class="app__nav">Домашки</span>
+            <span class="app__nav">Чат</span>
+            <span class="app__nav">Прогресс</span>
+          </aside>
+          <div class="app__main">
+            <p class="app__hello">Привет, Артём! 👋</p>
+            <div class="app__progress">
+              <div class="app__row"><span>Модуль 04 · Python с нуля</span><b>62%</b></div>
+              <div class="app__bar-line"><i></i></div>
+            </div>
+            <ul class="app__lessons">
+              <li class="done">Переменные и типы данных</li>
+              <li class="done">Условия if / else</li>
+              <li class="now">Циклы <em>сейчас</em></li>
+              <li>Списки</li>
+            </ul>
+            <div class="app__cards">
+              <div class="app__hw"><span class="mono">Домашка</span><b>Циклы</b><em>✓ Принято</em></div>
+              <div class="app__chat"><span class="mono">Преподаватель</span>Отличное решение! Попробуй ещё вариант с while 🙂</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="features">
+      {% for f in features %}
+      <article class="feature" data-reveal style="--d:{{ loop.index0 * 0.08 }}s">
+        <span class="feature__n">{{ f.n }}</span>
+        <h3 class="feature__title">{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="platform__note">Онлайн-направление растёт — новые курсы будут появляться на платформе.</p>
+  </div>
+</section>

@@ -1,0 +1,122 @@
+{#
+  ============================================================
+  ПРОГРАММА ОБУЧЕНИЯ — /programm
+  Данные — data/program.json (переменная program):
+      program.tracks[] → modules[] → lessons[]
+  Урок с «Кибербезопасность» в названии подсвечивается,
+  урок с «Защита» — выделяется как финальный.
+  Якоря треков: /programm#kids, #teens, #adults
+  ============================================================
+#}
+{% extends "layouts/base.html" %}
+{% import "macros/ui.html" as ui %}
+
+{% block title %}Программа обучения — Los—IT{% endblock %}
+{% block description %}Программа курсов Los—IT: 6 месяцев, 48 занятий по 60 минут. Треки для детей 7–12, подростков 13–16 и взрослых 17+. Офлайн и онлайн.{% endblock %}
+{% block canonical %}/programm{% endblock %}
+
+{% block content %}
+
+  {# ---------- Шапка страницы ---------- #}
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Программа обучения</span>
+      <h1 class="h1 page-hero__title" data-split>48 занятий<br>до <span class="accent">своего проекта</span></h1>
+      <p class="lead page-hero__text">
+        Три трека под возраст и уровень. Каждый — 6 модулей по 8 занятий, в конце каждого модуля
+        урок кибербезопасности, в финале — защита собственного проекта.
+        Все треки доступны офлайн в Лоо и онлайн на {{ site.platform_name }}.
+      </p>
+
+      <div class="p-stats">
+        <div class="p-stat p-stat--lime" data-reveal>
+          <b class="stat__val"><span class="stat__num" data-count="6">6</span><span class="stat__unit">мес</span></b>
+          <span>обучения</span>
+        </div>
+        <div class="p-stat p-stat--ink" data-reveal style="--d:.08s">
+          <b class="stat__val"><span class="stat__num" data-count="48">48</span><span class="stat__unit">занятий</span></b>
+          <span>в программе</span>
+        </div>
+        <div class="p-stat" data-reveal style="--d:.16s">
+          <b class="stat__val"><span class="stat__num">60</span><span class="stat__unit">мин</span></b>
+          <span>одно занятие</span>
+        </div>
+        <div class="p-stat" data-reveal style="--d:.24s">
+          <b class="stat__val"><span class="stat__num">3</span><span class="stat__unit">трека</span></b>
+          <span>по возрасту</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    {# ---------- Липкие табы треков ---------- #}
+    <nav class="p-tabs" aria-label="Треки">
+      {% for t in program.tracks %}
+      <a href="#{{ t.id }}"{% if loop.first %} class="is-active"{% endif %}>{{ t.age }} · {{ t.title }}</a>
+      {% endfor %}
+    </nav>
+
+    {# ---------- Треки ---------- #}
+    {% for t in program.tracks %}
+    <section class="p-track" id="{{ t.id }}">
+
+      <header class="p-track__head">
+        <div class="p-track__age">{{ t.age }}</div>
+        <div>
+          <span class="mono muted">{{ t.audience }} · 6 модулей · 48 занятий · офлайн и онлайн</span>
+          <h2 class="h2 p-track__title">{{ t.title }}</h2>
+          <p class="lead">{{ t.pitch }}</p>
+          <div class="chips">
+            {% for s in t.stack %}<span class="chip chip--ink">{{ s }}</span>{% endfor %}
+          </div>
+        </div>
+      </header>
+
+      <div class="modules">
+        {% for m in t.modules %}
+        <details class="module" data-reveal{% if loop.first %} open{% endif %}>
+          <summary>
+            <span class="module__n">{{ m.num }}</span>
+            <span class="module__t">{{ m.title }}<span class="module__s">{{ m.subtitle }}</span></span>
+            <span class="module__count">8 занятий · 8 ч</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <ol class="lessons">
+            {% for l in m.lessons %}
+              {% set is_cyber = "кибербезопасность" in l.title|lower %}
+              {% set is_final = "защита" in l.title|lower %}
+            <li class="lesson{% if is_final %} lesson--final{% elif is_cyber %} lesson--cyber{% endif %}">
+              <span class="lesson__n">{{ "%02d"|format(l.n) }}</span>
+              <span class="lesson__t">{{ l.title }}</span>
+              <em>{{ l.minutes }} мин</em>
+            </li>
+            {% endfor %}
+          </ol>
+        </details>
+        {% endfor %}
+      </div>
+
+      <div class="p-track__result">
+        <span><b>Итог трека:</b> {{ t.result }}</span>
+        {{ ui.button("Пробный урок", modal="trial") }}
+      </div>
+
+    </section>
+    {% endfor %}
+
+  </div>
+
+  {# ---------- Запись ---------- #}
+  <section class="section section--tight">
+    <div class="container">
+      {% set cta_eyebrow = "Не знаете, с чего начать?" %}
+      {% set cta_title = 'Подберём трек<br>на <span>пробном</span>' %}
+      {% set cta_text = "За 60 минут определим уровень, покажем, как проходят занятия офлайн или онлайн, и предложим программу." %}
+      {% set cta_id = "programm" %}
+      {% include "sections/cta.html" %}
+    </div>
+  </section>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{#
+  ============================================================
+  ТРЕКИ ПО ВОЗРАСТУ — табы. Данные — из data/program.json (переменная program).
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section" id="tracks">
+  <div class="container" data-tabs>
+
+    {% call ui.section_head("Программы по возрасту", "Выбери свой уровень") %}
+      Группы собираются по возрасту и подготовке. Опыт не нужен — начинаем с нуля.
+    {% endcall %}
+
+    <div class="tabs" role="tablist" aria-label="Возраст">
+      {% for t in program.tracks %}
+      <button class="tabs__tab" type="button" role="tab"
+              id="tab-{{ t.id }}" aria-controls="panel-{{ t.id }}" data-age="{{ t.id }}"
+              aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">
+        {{ t.age }}
+      </button>
+      {% endfor %}
+    </div>
+
+    {% for t in program.tracks %}
+    <div class="track" role="tabpanel" id="panel-{{ t.id }}" aria-labelledby="tab-{{ t.id }}"{% if not loop.first %} hidden{% endif %}>
+
+      <div class="track__main">
+        <span class="mono">{{ t.audience }} · офлайн и онлайн</span>
+        <div class="track__age">{{ t.age }}</div>
+        <h3 class="h3">{{ t.title }}</h3>
+        <p class="lead">{{ t.pitch }}</p>
+        <div class="chips">
+          {% for s in t.stack %}<span class="chip">{{ s }}</span>{% endfor %}
+        </div>
+        {{ ui.button("Вся программа", href="/programm#" ~ t.id, variant="lime") }}
+      </div>
+
+      <div class="track__side">
+        <p class="mono muted">6 модулей · 48 занятий</p>
+        <ol class="track__modules">
+          {% for m in t.modules %}
+          <li><span class="track__n">{{ m.num }}</span>{{ m.title }}<span class="track__count">8 уроков</span></li>
+          {% endfor %}
+        </ol>
+        <div class="track__result">Итог: {{ t.result }}</div>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</section>

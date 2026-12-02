@@ -1,0 +1,21 @@
+{
+  "name": "Los—IT",
+  "domain": "https://los-it.ru",
+  "phone": "+7 928 449-30-40",
+  "phone_href": "tel:+79284493040",
+  "email": "info@los-it.ru",
+  "telegram": "https://t.me/kirilllossev",
+  "max": "https://max.ru/u/f9LHodD0cOIgkbDWBRCuu9fdmntx1BQfi35QyrbFPMAjOB5cj65BhhItaBE",
+  "vk": "https://vk.ru/los_it",
+  "address": "Сочи, Лоо, ул. Декабристов, 77",
+  "address_short": "Лоо, Декабристов, 77",
+  "hours": "Пн–Пт 12:00–18:00 · Сб–Вс по записи",
+  "hours_short": "пн–пт 12:00–18:00",
+  "map_link": "https://yandex.ru/maps/?pt=39.597846,43.685957&z=17&l=map",
+  "map_widget": "https://yandex.ru/map-widget/v1/?ll=39.597846%2C43.685957&z=16&pt=39.597846%2C43.685957%2Cpm2gnm",
+  "platform_name": "LosPlatform",
+  "platform_url": "",
+  "owner": "Самозанятый Лосев К. А.",
+  "inn": "236603804529",
+  "metrika_id": ""
+}

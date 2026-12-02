@@ -1,0 +1,6 @@
+[
+  {"type": "photo", "src": "/static/img/photos/1.webp", "alt": "Занятие в Los—IT"},
+  {"type": "video", "src": "/static/videos/video_1.mp4", "poster": "/static/img/photos/video_1.webp", "alt": "Видео с занятия"},
+  {"type": "photo", "src": "/static/img/photos/2.webp", "alt": "Ученики за проектом"},
+  {"type": "video", "src": "/static/videos/video_2.mp4", "poster": "/static/img/photos/video_2.webp", "alt": "Видео с занятия"}
+]

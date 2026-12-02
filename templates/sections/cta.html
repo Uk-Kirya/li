@@ -1,0 +1,24 @@
+{#
+  ============================================================
+  CTA-БЛОК С ФОРМОЙ ЗАПИСИ — переиспользуемый.
+  Перед include задай текст (или оставь по умолчанию):
+      {% set cta_eyebrow = "Запись" %}
+      {% set cta_title = 'Первый урок —<br><span>0 ₽</span>' %}
+      {% set cta_text = "..." %}
+      {% include "sections/cta.html" %}
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+{% import "macros/forms.html" as forms with context %}
+
+<div class="cta" data-reveal>
+  <div class="cta__deco" aria-hidden="true">{{ ui.pixmark("#c8ff2e", "transparent") }}</div>
+
+  <div class="cta__text">
+    <span class="eyebrow eyebrow--gap">{{ cta_eyebrow or "Запись" }}</span>
+    <h2 class="h1">{{ (cta_title or 'Первый урок —<br><span>0 ₽</span>')|safe }}</h2>
+    <p class="lead">{{ cta_text or "Оставьте контакты — перезвоним и подберём удобное время." }}</p>
+  </div>
+
+  {{ forms.lead_form(cta_id or "cta") }}
+</div>

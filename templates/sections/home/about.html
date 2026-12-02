@@ -1,0 +1,53 @@
+{#
+  ============================================================
+  О ШКОЛЕ — манифест (слова проявляются при скролле) + 4 преимущества.
+  ============================================================
+#}
+{% import "macros/ui.html" as ui %}
+
+<section class="section" id="about">
+  <div class="container">
+
+    <span class="eyebrow eyebrow--gap">Почему Los—IT</span>
+
+    <p class="manifesto" data-manifesto>
+      Мы не читаем лекции <span class="tag">✕ скучно</span>
+      Мы даём клавиатуру, задачу и 60 минут. Через полгода у ученика своя игра
+      <span class="tag tag--coral">🎮 играбельно</span>
+      свой сайт <span class="tag tag--green">↗ по ссылке</span>
+      и своя программа. Не «прослушал курс», а сделал.
+    </p>
+
+    <div class="bento">
+
+      <article class="tile tile--lime" data-reveal>
+        <span class="tile__num">01</span>
+        <div class="tile__art">{{ ui.art("code") }}</div>
+        <h3 class="h3">Практика вместо лекций</h3>
+        <p>Меньше теории — больше задач и экспериментов. Каждое занятие заканчивается тем, что работает.</p>
+      </article>
+
+      <article class="tile tile--ink" data-reveal style="--d:.1s">
+        <span class="tile__num">02</span>
+        <h3 class="h3">Код пишет ученик. Сам.</h3>
+        <p class="muted">Преподаватель — штурман, а не водитель. Ученик сам создаёт игры, сайты и проекты.</p>
+        <div class="typing" data-typing='[">>> hero = \"Соломон\"", ">>> level += 1", ">>> print(f\"{hero}: уровень {level}!\")", "Соломон: уровень 2!"]'></div>
+      </article>
+
+      <article class="tile tile--paper" data-reveal>
+        <span class="tile__num">03</span>
+        <div class="tile__art">{{ ui.art("shield") }}</div>
+        <h3 class="h3">Кибер&shy;безопасность в каждом модуле</h3>
+        <p>Пароли, фишинг, аккаунты и безопасное поведение онлайн — восьмой урок каждого блока.</p>
+      </article>
+
+      <article class="tile tile--lilac" data-reveal style="--d:.1s">
+        <span class="tile__num">04</span>
+        <div class="tile__art">{{ ui.art("ai") }}</div>
+        <h3 class="h3">Искусственный интеллект — с умом</h3>
+        <p>Учимся использовать ИИ для учёбы, идей и проектов — и отличать правду от нейросетевых фейков.</p>
+      </article>
+
+    </div>
+  </div>
+</section>

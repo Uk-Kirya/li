@@ -1,0 +1,4 @@
+[
+  {"name": "Соломон", "age": "7 лет", "video": "/static/videos/video_1.mp4", "poster": "/static/img/photos/video_1.webp"},
+  {"name": "Теона", "age": "9 лет", "video": "/static/videos/video_2.mp4", "poster": "/static/img/photos/video_2.webp"}
+]
