@@ -6,5 +6,5 @@ services:
     volumes:
       - .:/app
     ports:
-      - "8007:8000"
+      - "8000:8000"
     restart: always
