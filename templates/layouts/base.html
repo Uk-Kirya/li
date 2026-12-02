@@ -15,7 +15,7 @@
   Переменные контекста (передаются из main.py):
       site     — контакты и настройки (data/site.json)
       page     — id текущей страницы для подсветки меню: home | programm | gallery | ...
-      demo     — true в превью: формы не отправляются на сервер
+      demo     — true в превью: формы не отправляются, счётчики и каптча отключены
   ============================================================
 #}
 <!DOCTYPE html>
@@ -40,9 +40,9 @@
   <link rel="stylesheet" href="/static/css/main.css">
   {% block head_extra %}{% endblock %}
 
-  {% if site.metrika_id %}
-  <!-- Яндекс.Метрика: вставь сюда код счётчика. Цель при отправке формы — "lead" -->
-  <script>window.YM_ID = {{ site.metrika_id }};</script>
+  {# Яндекс.Метрика и reCAPTCHA (в превью не подключаются) #}
+  {% if not demo %}
+  {% include "partials/counters.html" %}
   {% endif %}
 </head>
 <body>

@@ -1,6 +1,7 @@
 {#
   ============================================================
-  ВСПЛЫВАЮЩИЕ ЭЛЕМЕНТЫ: модалка записи, лайтбокс галереи, плашка cookie.
+  ВСПЛЫВАЮЩИЕ ЭЛЕМЕНТЫ: модалка записи, лайтбокс галереи, плашка cookie,
+  кнопка звонка (справа внизу).
   Модалка открывается любой кнопкой с атрибутом data-modal-open
   (data-plan="trial|group|individual" — предвыбранный тариф).
   ============================================================
@@ -34,3 +35,11 @@
   <span>Мы используем cookie, чтобы сайт работал лучше. Подробнее — в <a href="/cookies">политике cookie</a>.</span>
   <button class="btn btn--lime btn--sm" type="button">Ок</button>
 </div>
+
+
+{# Кнопка звонка — фиксирована справа внизу. Номер — из data/site.json #}
+<a class="call-btn" href="{{ site.phone_href }}" aria-label="Позвонить: {{ site.phone }}" data-call>
+  <span class="call-btn__ring" aria-hidden="true"></span>
+  <svg class="call-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+  <span class="call-btn__label">{{ site.phone }}</span>
+</a>

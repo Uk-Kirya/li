@@ -8,13 +8,17 @@
   id_prefix — уникальная приставка для id полей (на странице может быть 2 формы).
 
   Отправляет POST /api/lead (JSON):
-      name, phone, format (offline|online), age, plan, agree, page
-  Обработчик — в main.py.
+      name, phone, format (offline|online), age, plan, agree, page, g_recaptcha_response
+  Перед отправкой JS получает токен reCAPTCHA v3 и кладёт его в скрытое поле.
+  Без токена форма не отправится. Обработчик — в main.py.
   ============================================================
 #}
 
 {% macro lead_form(id_prefix, with_plan=false) -%}
 <form class="form" action="/api/lead" method="post" data-lead novalidate{% if demo %} data-demo{% endif %}>
+
+  {# Токен reCAPTCHA v3 — заполняется скриптом перед отправкой #}
+  <input type="hidden" name="g_recaptcha_response">
 
   <div class="field">
     <input id="{{ id_prefix }}-name" name="name" type="text" autocomplete="name" placeholder=" " required>

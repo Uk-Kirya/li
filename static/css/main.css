@@ -446,7 +446,7 @@ body::after {
 .fmt--online { background: var(--green); color: #fff; }
 .fmt--online .mono { color: rgba(255,255,255,.75); }
 .fmt__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.fmt__title { font: 800 clamp(24px, 10cqi, 76px)/.95 var(--f-display); text-transform: uppercase; letter-spacing: -.04em; overflow-wrap: break-word; }
+.fmt__title { font: 800 clamp(24px, 8.4cqi, 68px)/.95 var(--f-display); text-transform: uppercase; letter-spacing: -.04em; overflow-wrap: break-word; }
 .fmt__list { display: grid; gap: 12px; font-size: 17px; }
 .fmt__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
 .fmt__list li::before { content: ""; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%; }
@@ -748,6 +748,49 @@ body::after {
 .cookie.is-on { transform: none; }
 .cookie a { text-decoration: underline; text-underline-offset: 3px; }
 .cookie .btn { flex: none; }
+
+/* ==========================================================================
+   Кнопка звонка — справа внизу
+   Заметная, но спокойная: мягкая «волна» раз в несколько секунд.
+   ========================================================================== */
+.call-btn {
+  position: fixed; right: 20px; bottom: 20px; z-index: 930;
+  display: flex; align-items: center; height: 60px; min-width: 60px; padding: 0 18px;
+  border-radius: 99px; background: var(--green); color: #fff;
+  box-shadow: 0 14px 34px -12px rgba(6, 157, 124, .7);
+  transition: background .3s, transform .3s var(--ease), opacity .3s, padding .45s var(--ease);
+}
+.call-btn__icon { width: 24px; height: 24px; flex: none; animation: call-wiggle 6s ease-in-out infinite; }
+.call-btn__label {
+  max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0;
+  font: 700 15px/1 var(--f-display); letter-spacing: -.01em;
+  transition: max-width .45s var(--ease), opacity .3s, margin .45s var(--ease);
+}
+.call-btn__ring {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(6, 157, 124, .55);
+  animation: call-ring 3.2s ease-out infinite;
+}
+.call-btn:hover { background: var(--ink); color: var(--lime); }
+.call-btn:hover .call-btn__label { max-width: 220px; opacity: 1; margin-left: 12px; }
+.call-btn:active { transform: scale(.94); }
+@keyframes call-ring {
+  0% { box-shadow: 0 0 0 0 rgba(6, 157, 124, .5); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(6, 157, 124, 0); }
+}
+@keyframes call-wiggle {
+  0%, 86%, 100% { transform: rotate(0); }
+  88% { transform: rotate(-14deg); } 90% { transform: rotate(12deg); }
+  92% { transform: rotate(-10deg); } 94% { transform: rotate(6deg); }
+}
+/* прячем, когда открыто меню или модалка */
+.menu-open .call-btn, body:has(.modal.is-open) .call-btn, body:has(.lightbox.is-open) .call-btn { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) {
+  .call-btn { right: 16px; bottom: 16px; height: 56px; min-width: 56px; padding: 0 16px; }
+  .call-btn__label { display: none; }
+  /* пока видна плашка cookie, кнопка поднимается над ней */
+  .cookie.is-on ~ .call-btn { transform: translateY(-112px); }
+}
 
 /* ==========================================================================
    Внутренние страницы

@@ -397,6 +397,26 @@
   };
   $$('input[type="tel"]').forEach(mask);
 
+  const PHONE = '+7 928 449-30-40';
+
+  // Токен reCAPTCHA v3. Ключ сайта — из <meta name="recaptcha-site-key"> (partials/counters.html)
+  const getRecaptchaToken = () => new Promise((resolve, reject) => {
+    const key = (document.querySelector('meta[name="recaptcha-site-key"]') || {}).content;
+    if (!key || !window.grecaptcha) return reject(new Error('reCAPTCHA не загрузилась'));
+    const timer = setTimeout(() => reject(new Error('reCAPTCHA timeout')), 10000);
+    window.grecaptcha.ready(() => {
+      window.grecaptcha.execute(key, { action: 'submit' })
+        .then((token) => { clearTimeout(timer); token ? resolve(token) : reject(new Error('empty token')); })
+        .catch((e) => { clearTimeout(timer); reject(e); });
+    });
+  });
+
+  // Цель Яндекс.Метрики (номер счётчика — window.YM_ID из partials/counters.html)
+  const ymGoal = (goal) => {
+    if (typeof window.ym === 'function' && window.YM_ID) try { window.ym(window.YM_ID, 'reachGoal', goal); } catch (_) {}
+  };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-call]')) ymGoal('call'); });
+
   $$('form[data-lead]').forEach((form) => {
     const err = $('.form__err', form);
     // Подсказка про онлайн-формат (робототехника — только офлайн)
@@ -416,20 +436,33 @@
       err.textContent = '';
       const btn = $('button[type="submit"]', form);
       btn.disabled = true;
-      const data = Object.fromEntries(new FormData(form).entries());
-      data.page = location.pathname;
+      // превью (file:// или data-demo) — ничего не отправляем, просто показываем успех
+      const isPreview = location.protocol === 'file:' || form.hasAttribute('data-demo');
       try {
-        // В FastAPI: @app.post("/api/lead") — принимает JSON {name, phone, age, plan, agree, page}
-        // локальный просмотр (file:// или статический сервер без API) — показываем успех, чтобы проверить вёрстку
-        const isPreview = location.protocol === 'file:' || form.hasAttribute('data-demo');
         if (!isPreview) {
-          const res = await fetch(form.getAttribute('action') || '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-          if (!res.ok) throw new Error(res.status);
+          // 1. reCAPTCHA v3: без токена форма не отправляется
+          try {
+            form.elements.g_recaptcha_response.value = await getRecaptchaToken();
+          } catch (_) {
+            throw new Error('captcha');
+          }
+          // 2. Отправка на сервер: POST /api/lead (JSON)
+          const data = Object.fromEntries(new FormData(form).entries());
+          data.page = location.pathname;
+          const res = await fetch(form.getAttribute('action') || '/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+          });
+          if (!res.ok) {
+            const body = await res.json().catch(() => ({}));
+            throw new Error(body.error || res.status);
+          }
         }
         form.classList.add('is-sent');
-        if (typeof window.ym === 'function') try { window.ym(window.YM_ID, 'reachGoal', 'lead'); } catch (_) {}
+        ymGoal('lead');
       } catch (x) {
-        err.textContent = 'Не получилось отправить. Позвони: +7 928 449-30-40';
+        err.textContent = x.message === 'captcha'
+          ? 'Не удалось пройти проверку reCAPTCHA. Обновите страницу и попробуйте ещё раз — или позвоните: ' + PHONE
+          : 'Не получилось отправить заявку. Позвоните: ' + PHONE;
       } finally { btn.disabled = false; }
     });
   });
