@@ -63,7 +63,7 @@ li/
 │       ├── programm.html, gallery.html, 404.html
 │       └── legal/          policy.html, cookies.html, about.html
 ├── static/                 css, js, шрифты, картинки
-└── src/hero3d.js           исходник 3D-сцены
+└── static/img/hero-kid-*.webp  фото ученика для первого экрана
 ```
 
 ## Частые задачи
@@ -134,11 +134,13 @@ li/
 
 ## Фото и видео
 
-Положи их из текущего сайта в `static/img/photos/` (1.webp, 2.webp, video_1.webp, video_2.webp) и `static/videos/` (video_1.mp4, video_2.mp4). Пути в `gallery.json` и `reviews.json` уже такие.
+**Первый экран:** фото ученика с роботом на прозрачном фоне — `static/img/hero-kid-1200.webp` (компьютер) и `hero-kid-720.webp` (телефон). Чтобы заменить, положи новые файлы с теми же именами (PNG без фона → WebP). Подпись (alt) и тексты плавающих карточек — в `templates/sections/home/hero.html`.
+
+**Галерея и отзывы:** Положи их из текущего сайта в `static/img/photos/` (1.webp, 2.webp, video_1.webp, video_2.webp) и `static/videos/` (video_1.mp4, video_2.mp4). Пути в `gallery.json` и `reviews.json` уже такие.
 
 ## Стили и скрипты
 
 - `static/css/main.css`. Цвета, шрифты, радиусы — переменные в начале файла.
 - Против обрезания текста: крупные цифры масштабируются от ширины своей карточки (container queries, `cqi`), длинные слова в заголовках переносятся по слогам с дефисом (`main.js` → `hyphenate`), цена и ₽ никогда не разрываются.
 - `static/js/main.js` — курсор, анимации, табы, формы, галерея, тренажёр паролей.
-- 3D: `src/hero3d.js` → собрать: `npm i three esbuild && npx esbuild src/hero3d.js --bundle --minify --format=iife --outfile=static/js/hero3d.js`.
+- 3D-сцена с первого экрана убрана (тормозила на телефонах). Файлы `static/js/hero3d.js` и `src/hero3d.js` больше нигде не подключаются — их можно удалить.

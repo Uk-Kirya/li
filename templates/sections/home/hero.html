@@ -1,84 +1,92 @@
 {#
   ============================================================
-  HERO — первый экран: 3D-сцена, заголовок, кнопки, цифры.
-  3D рисует static/js/hero3d.js в <canvas data-hero3d>.
+  HERO — первый экран главной.
+  Слева: заголовок «куда я попал», подзаголовок, кнопка записи.
+  Справа: фото ученика с роботом + три инфо-карточки.
+  Снизу: 4 факта о школе.
+
+  ФОТО: static/img/hero-kid-1200.webp (компьютер) и hero-kid-720.webp (телефон),
+  PNG/WebP с прозрачным фоном. Заменить — положи файлы с теми же именами.
   ============================================================
 #}
 {% import "macros/ui.html" as ui %}
 
 <section class="hero">
-
-  {# 3D-сцена и запасная картинка, если WebGL недоступен #}
-  <canvas class="hero__canvas" data-hero3d data-cursor="Кликни" aria-hidden="true"></canvas>
-  <div class="hero__fallback" aria-hidden="true">{{ ui.pixmark(circle="#069D7C") }}</div>
-
-  {# Плавающие карточки-стикеры (декор) #}
-  <div class="float-card fc-code" data-depth="0.8" data-rot="-4" aria-hidden="true">
-    <span class="mono">main.py</span>
-    <span class="c"># мой первый бот</span><br>
-    <span class="k">name</span> = input(<span class="s">"Как тебя зовут?"</span>)<br>
-    print(<span class="s">f"Привет, {name}!"</span>)
-  </div>
-  <div class="float-card fc-xp" data-depth="1.2" data-rot="5" aria-hidden="true">
-    <span class="ico">+1</span>
-    <span><b>Уровень пройден</b>+120 XP · модуль Python</span>
-  </div>
-
-  <div class="container hero__inner">
-    <span class="eyebrow">Школа программирования · Офлайн в Лоо и онлайн</span>
-
-    <h1 class="display hero__title" data-split>
-      <span class="row">Не листай<span class="dash"> —</span></span>
-      <span class="row"><span class="accent">создавай</span></span>
-    </h1>
-
-    <p class="hero__sub" data-reveal style="--d:.35s">
-      Игры, сайты, роботы, ИИ и кибербезопасность. <b>До 3 человек в группе</b> —
-      каждый пишет код сам. Учись в классе в Лоо или онлайн на нашей платформе.
-    </p>
-
-    <div class="hero__actions" data-reveal style="--d:.5s">
-      {{ ui.button("Забрать бесплатный урок", modal="trial", variant="lime") }}
-      {{ ui.button("Программа", href="/programm", variant="ghost", with_arrow=false) }}
-    </div>
-
-    <div class="hero__ages" data-reveal style="--d:.6s">
-      <a href="/#tracks" data-age-link="kids"><b>7–12</b> дети</a>
-      <a href="/#tracks" data-age-link="teens"><b>13–16</b> подростки</a>
-      <a href="/#tracks" data-age-link="adults"><b>17+</b> взрослые</a>
-    </div>
-  </div>
-
-  {# Вращающийся стикер #}
-  <button class="sticker" type="button" data-modal-open data-plan="trial" aria-label="Первый урок бесплатно">
-    <svg viewBox="0 0 150 150" aria-hidden="true">
-      <defs><path id="sticker-circle" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
-      <text><textPath href="#sticker-circle">первый урок бесплатно • офлайн • онлайн •</textPath></text>
-    </svg>
-    <span class="sticker__core">0 ₽</span>
-  </button>
-
-  {# Цифры: число крупно, единица — мелко #}
   <div class="container">
-    <div class="hero__stats">
-      <div class="stat" data-reveal style="--d:.7s">
-        <b class="stat__val"><span class="stat__unit">до</span><span class="stat__num" data-count="3">3</span></b>
-        <span class="stat__label">учеников в группе</span>
+
+    <div class="hero__card">
+
+      {# ---------- Текст ---------- #}
+      <div class="hero__content">
+        <h1 class="hero__title" data-split>
+          Курсы программирования
+          <span class="hero__title-accent">и робототехники</span>
+        </h1>
+
+        <p class="hero__for">для детей от 7 лет, подростков и взрослых</p>
+
+        <p class="hero__sub">
+          Собираем роботов, пишем игры и сайты, разбираемся в ИИ и кибербезопасности.
+          До 3 человек в группе. Офлайн в Лоо и онлайн.
+        </p>
+
+        <div class="hero__actions">
+          <button class="hero__cta" type="button" data-modal-open data-plan="trial" data-magnetic>
+            Пробный урок
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            <span class="hero__cta-tag">бесплатно</span>
+          </button>
+          <a class="hero__link link-u" href="/programm">Программа обучения →</a>
+        </div>
       </div>
-      <div class="stat" data-reveal style="--d:.78s">
-        <b class="stat__val"><span class="stat__num" data-count="60">60</span><span class="stat__unit">мин</span></b>
-        <span class="stat__label">чистой практики</span>
+
+      {# ---------- Фото + карточки ---------- #}
+      <div class="hero__visual">
+        {# Фото с прозрачным фоном стоит прямо на карточке #}
+        <div class="hero__stage">
+          <picture class="hero__kid">
+            <source media="(max-width: 760px)" srcset="/static/img/hero-kid-720.webp">
+            <img src="/static/img/hero-kid-1200.webp" alt="Ученик Los—IT собирает и программирует робота" width="1200" height="1150" fetchpriority="high">
+          </picture>
+        </div>
+
+        <div class="hero__badge hero__badge--robot">
+          <span class="hero__badge-ico" aria-hidden="true">🤖</span>
+          <span><b>Робототехника</b>Собираем и программируем роботов</span>
+        </div>
+
+        <div class="hero__badge hero__badge--code">
+          <span class="hero__badge-ico hero__badge-ico--code" aria-hidden="true">&lt;/&gt;</span>
+          <span><b>Программирование</b>Scratch, Python, игры и сайты</span>
+        </div>
+
+        <div class="hero__badge hero__badge--age">
+          <span class="hero__badge-num">7+</span>
+          <span><b>С 7 лет</b>Опыт не нужен</span>
+        </div>
       </div>
-      <div class="stat" data-reveal style="--d:.86s">
-        <b class="stat__val"><span class="stat__num" data-count="48">48</span><span class="stat__unit">занятий</span></b>
-        <span class="stat__label">за 6 месяцев</span>
+
+    </div>
+
+    {# ---------- Факты: число крупно, единица мелко ---------- #}
+    <div class="hero__facts">
+      <div class="fact" data-reveal>
+        <b class="stat__val"><span class="stat__unit">до</span><span class="stat__num">3</span></b>
+        <span class="fact__label">учеников в группе — внимание каждому</span>
       </div>
-      <div class="stat" data-reveal style="--d:.94s">
+      <div class="fact" data-reveal style="--d:.06s">
+        <b class="stat__val"><span class="stat__num">60</span><span class="stat__unit">мин</span></b>
+        <span class="fact__label">практики на каждом занятии</span>
+      </div>
+      <div class="fact" data-reveal style="--d:.12s">
+        <b class="stat__val"><span class="stat__num">48</span><span class="stat__unit">занятий</span></b>
+        <span class="fact__label">за 6 месяцев — до своего проекта</span>
+      </div>
+      <div class="fact fact--lime" data-reveal style="--d:.18s">
         <b class="stat__val"><span class="stat__num">0</span><span class="stat__unit">₽</span></b>
-        <span class="stat__label">первый урок</span>
+        <span class="fact__label">первый урок — офлайн или онлайн</span>
       </div>
     </div>
-  </div>
 
-  <div class="scroll-hint" aria-hidden="true">скролль<i></i></div>
+  </div>
 </section>

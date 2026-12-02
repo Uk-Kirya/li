@@ -149,7 +149,7 @@
       let n; while ((n = tw.nextNode())) n.textContent = n.textContent.replace(/[а-яё]{8,}/gi, word);
     };
   })();
-  $$('.h1, .h2, .h3, .display, .module__t, .fmt__title, .feature__title, .doc__body h2, .modal__title, .review__cta p, .footer__big, .manifesto').forEach(hyphenate);
+  $$('.h1, .h2, .h3, .display, .hero__title, .module__t, .fmt__title, .feature__title, .doc__body h2, .modal__title, .review__cta p, .footer__big, .manifesto').forEach(hyphenate);
 
   /* ---------- Разбивка заголовков на слова ---------- */
   function splitWords(el) {
